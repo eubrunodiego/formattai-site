@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Manifesto de produção, gerado por ferramentas/manifesto-producao.mjs. Não editar à mão. -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xsi:type="TaskPaneApp">
+  <Id>1c1889b1-94d5-49f3-a2b9-9c4e17ef08cf</Id>
+  <Version>1.0.0</Version>
+  <ProviderName>Bruno Diego</ProviderName>
+  <DefaultLocale>pt-BR</DefaultLocale>
+  <DisplayName DefaultValue="Formattaí"/>
+  <Description DefaultValue="Citações, notas de rodapé e referências pela ABNT."/>
+  <IconUrl DefaultValue="https://formattai.arguente.app/icones/principal-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://formattai.arguente.app/icones/principal-32@3x.png"/>
+  <SupportUrl DefaultValue="https://formattai.arguente.app/suporte.html"/>
+  <Hosts><Host Name="Document"/></Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="WordApi" MinVersion="1.5"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://formattai.arguente.app/painel.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <!-- Botão "Formattaí ABNT" na faixa Referências, ao lado de Citações e Bibliografia. -->
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="Formattai.Inicio.Titulo"/>
+            <Description resid="Formattai.Inicio.Descricao"/>
+            <LearnMoreUrl resid="Formattai.Suporte.Url"/>
+          </GetStarted>
+          <FunctionFile resid="Formattai.Comandos.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabReferences">
+              <Group id="Formattai.Grupo">
+                <Label resid="Formattai.Grupo.Rotulo"/>
+                <Icon>
+                    <bt:Image size="16" resid="Formattai.Icone.principal.16"/>
+                    <bt:Image size="20" resid="Formattai.Icone.principal.20"/>
+                    <bt:Image size="24" resid="Formattai.Icone.principal.24"/>
+                    <bt:Image size="32" resid="Formattai.Icone.principal.32"/>
+                    <bt:Image size="40" resid="Formattai.Icone.principal.40"/>
+                    <bt:Image size="48" resid="Formattai.Icone.principal.48"/>
+                    <bt:Image size="64" resid="Formattai.Icone.principal.64"/>
+                    <bt:Image size="80" resid="Formattai.Icone.principal.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Formattai.Abrir">
+                  <Label resid="Formattai.Abrir.Rotulo"/>
+                  <Supertip>
+                    <Title resid="Formattai.Abrir.Rotulo"/>
+                    <Description resid="Formattai.Abrir.Dica"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Formattai.Icone.principal.16"/>
+                    <bt:Image size="20" resid="Formattai.Icone.principal.20"/>
+                    <bt:Image size="24" resid="Formattai.Icone.principal.24"/>
+                    <bt:Image size="32" resid="Formattai.Icone.principal.32"/>
+                    <bt:Image size="40" resid="Formattai.Icone.principal.40"/>
+                    <bt:Image size="48" resid="Formattai.Icone.principal.48"/>
+                    <bt:Image size="64" resid="Formattai.Icone.principal.64"/>
+                    <bt:Image size="80" resid="Formattai.Icone.principal.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>Formattai.Painel</TaskpaneId>
+                    <SourceLocation resid="Formattai.Painel.Url"/>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Formattai.Nova">
+                  <Label resid="Formattai.Nova.Rotulo"/>
+                  <Supertip>
+                    <Title resid="Formattai.Nova.Rotulo"/>
+                    <Description resid="Formattai.Nova.Dica"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Formattai.Icone.nova.16"/>
+                    <bt:Image size="20" resid="Formattai.Icone.nova.20"/>
+                    <bt:Image size="24" resid="Formattai.Icone.nova.24"/>
+                    <bt:Image size="32" resid="Formattai.Icone.nova.32"/>
+                    <bt:Image size="40" resid="Formattai.Icone.nova.40"/>
+                    <bt:Image size="48" resid="Formattai.Icone.nova.48"/>
+                    <bt:Image size="64" resid="Formattai.Icone.nova.64"/>
+                    <bt:Image size="80" resid="Formattai.Icone.nova.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>Formattai.Painel</TaskpaneId>
+                    <SourceLocation resid="Formattai.Nova.Url"/>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Formattai.Biblioteca">
+                  <Label resid="Formattai.Biblioteca.Rotulo"/>
+                  <Supertip>
+                    <Title resid="Formattai.Biblioteca.Rotulo"/>
+                    <Description resid="Formattai.Biblioteca.Dica"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Formattai.Icone.biblioteca.16"/>
+                    <bt:Image size="20" resid="Formattai.Icone.biblioteca.20"/>
+                    <bt:Image size="24" resid="Formattai.Icone.biblioteca.24"/>
+                    <bt:Image size="32" resid="Formattai.Icone.biblioteca.32"/>
+                    <bt:Image size="40" resid="Formattai.Icone.biblioteca.40"/>
+                    <bt:Image size="48" resid="Formattai.Icone.biblioteca.48"/>
+                    <bt:Image size="64" resid="Formattai.Icone.biblioteca.64"/>
+                    <bt:Image size="80" resid="Formattai.Icone.biblioteca.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>Formattai.Painel</TaskpaneId>
+                    <SourceLocation resid="Formattai.Biblioteca.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Formattai.Icone.principal.16" DefaultValue="https://formattai.arguente.app/icones/principal-16.png"/>
+        <bt:Image id="Formattai.Icone.principal.20" DefaultValue="https://formattai.arguente.app/icones/principal-20.png"/>
+        <bt:Image id="Formattai.Icone.principal.24" DefaultValue="https://formattai.arguente.app/icones/principal-24.png"/>
+        <bt:Image id="Formattai.Icone.principal.32" DefaultValue="https://formattai.arguente.app/icones/principal-32.png"/>
+        <bt:Image id="Formattai.Icone.principal.40" DefaultValue="https://formattai.arguente.app/icones/principal-40.png"/>
+        <bt:Image id="Formattai.Icone.principal.48" DefaultValue="https://formattai.arguente.app/icones/principal-48.png"/>
+        <bt:Image id="Formattai.Icone.principal.64" DefaultValue="https://formattai.arguente.app/icones/principal-32@3x.png"/>
+        <bt:Image id="Formattai.Icone.principal.80" DefaultValue="https://formattai.arguente.app/icones/principal-80.png"/>
+        <bt:Image id="Formattai.Icone.nova.16" DefaultValue="https://formattai.arguente.app/icones/nova-16.png"/>
+        <bt:Image id="Formattai.Icone.nova.20" DefaultValue="https://formattai.arguente.app/icones/nova-20.png"/>
+        <bt:Image id="Formattai.Icone.nova.24" DefaultValue="https://formattai.arguente.app/icones/nova-24.png"/>
+        <bt:Image id="Formattai.Icone.nova.32" DefaultValue="https://formattai.arguente.app/icones/nova-32.png"/>
+        <bt:Image id="Formattai.Icone.nova.40" DefaultValue="https://formattai.arguente.app/icones/nova-40.png"/>
+        <bt:Image id="Formattai.Icone.nova.48" DefaultValue="https://formattai.arguente.app/icones/nova-48.png"/>
+        <bt:Image id="Formattai.Icone.nova.64" DefaultValue="https://formattai.arguente.app/icones/nova-64.png"/>
+        <bt:Image id="Formattai.Icone.nova.80" DefaultValue="https://formattai.arguente.app/icones/nova-80.png"/>
+        <bt:Image id="Formattai.Icone.biblioteca.16" DefaultValue="https://formattai.arguente.app/icones/biblioteca-16.png"/>
+        <bt:Image id="Formattai.Icone.biblioteca.20" DefaultValue="https://formattai.arguente.app/icones/biblioteca-20.png"/>
+        <bt:Image id="Formattai.Icone.biblioteca.24" DefaultValue="https://formattai.arguente.app/icones/biblioteca-24.png"/>
+        <bt:Image id="Formattai.Icone.biblioteca.32" DefaultValue="https://formattai.arguente.app/icones/biblioteca-32.png"/>
+        <bt:Image id="Formattai.Icone.biblioteca.40" DefaultValue="https://formattai.arguente.app/icones/biblioteca-40.png"/>
+        <bt:Image id="Formattai.Icone.biblioteca.48" DefaultValue="https://formattai.arguente.app/icones/biblioteca-48.png"/>
+        <bt:Image id="Formattai.Icone.biblioteca.64" DefaultValue="https://formattai.arguente.app/icones/biblioteca-64.png"/>
+        <bt:Image id="Formattai.Icone.biblioteca.80" DefaultValue="https://formattai.arguente.app/icones/biblioteca-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Formattai.Painel.Url" DefaultValue="https://formattai.arguente.app/painel.html"/>
+        <bt:Url id="Formattai.Nova.Url" DefaultValue="https://formattai.arguente.app/painel.html?secao=nova"/>
+        <bt:Url id="Formattai.Biblioteca.Url" DefaultValue="https://formattai.arguente.app/painel.html?secao=biblioteca"/>
+        <bt:Url id="Formattai.Comandos.Url" DefaultValue="https://formattai.arguente.app/comandos.html"/>
+        <bt:Url id="Formattai.Suporte.Url" DefaultValue="https://formattai.arguente.app/suporte.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Formattai.Grupo.Rotulo" DefaultValue="Formattaí"/>
+        <bt:String id="Formattai.Abrir.Rotulo" DefaultValue="ABNT"/>
+        <bt:String id="Formattai.Nova.Rotulo" DefaultValue="Nova referência"/>
+        <bt:String id="Formattai.Biblioteca.Rotulo" DefaultValue="Biblioteca do documento"/>
+        <bt:String id="Formattai.Inicio.Titulo" DefaultValue="Formattaí está pronto"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Formattai.Abrir.Dica" DefaultValue="Abre o painel do Formattaí: citações, notas de rodapé e referências pela ABNT."/>
+        <bt:String id="Formattai.Nova.Dica" DefaultValue="Cadastra uma nova referência neste documento."/>
+        <bt:String id="Formattai.Biblioteca.Dica" DefaultValue="Mostra as referências deste documento para citar, inserir nota ou gerar a lista. Sem referências ainda, o painel explica como cadastrar a primeira."/>
+        <bt:String id="Formattai.Inicio.Descricao" DefaultValue="Abra o Formattaí pela faixa Referências, no botão ABNT."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formattaí</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script type="module" crossorigin src="/assets/painel-BdNffKnQ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/painel-4PZmSKxJ.css">
+</head>
+<body>
+  <main class="painel">
+    <h1 class="so-leitor">Formattaí</h1>
+
+    <div class="rolagem">
+      <details id="secao-nova" class="secao">
+        <summary><span id="titulo-formulario" class="titulo">Nova referência</span></summary>
+        <div id="cadastro-pendente" class="cadastro-pendente" hidden>
+          <p>Cadastrando a obra citada em <strong id="cadastro-origem"></strong>. Ao salvar ou importar, o trecho vira citação do Formattaí.</p>
+          <label>Buscar no Crossref (palavras do título, opcional)
+            <input name="busca" placeholder="ex.: open courseware">
+          </label>
+          <div class="acoes">
+            <button id="buscar" type="button" class="secundario">Buscar</button>
+            <button id="cancelar-cadastro" type="button" class="secundario">Cancelar</button>
+          </div>
+          <ul id="candidatos" class="candidatos"></ul>
+          <p class="explica">A busca envia ao Crossref só o autor, o ano e as palavras digitadas.</p>
+        </div>
+        <div class="importar">
+          <label>Importar por DOI, BibTeX ou RIS
+            <textarea name="importar" rows="2" placeholder="10.1590/S1413-… ou @article{…} ou TY  - JOUR"></textarea>
+          </label>
+          <button id="importar" type="button" class="secundario">Importar</button>
+        </div>
+        <form id="formulario">
+          <label>Tipo
+            <select name="tipo">
+              <option value="book">Livro</option>
+              <option value="article-journal">Artigo de periódico</option>
+              <option value="chapter">Capítulo de livro</option>
+              <option value="paper-conference">Trabalho em evento</option>
+              <option value="thesis">Tese, dissertação ou TCC</option>
+              <option value="report">Relatório</option>
+              <option value="legislation">Legislação</option>
+              <option value="motion_picture">Filme ou vídeo</option>
+              <option value="song">Podcast</option>
+              <option value="audio">Documento sonoro (CD, álbum, faixa)</option>
+              <option value="legal_case">Jurisprudência</option>
+              <option value="regulation">Ato administrativo (portaria, resolução)</option>
+              <option value="post">Rede social</option>
+              <option value="webpage">Página da web</option>
+            </select>
+          </label>
+          <label data-tipos="book article-journal chapter paper-conference thesis report legislation motion_picture song webpage legal_case regulation post"><span data-rotulos='{"legislation":"Jurisdição","legal_case":"Jurisdição","regulation":"Jurisdição ou entidade","motion_picture":"Direção","song":"Locução ou apresentação","post":"Autor ou perfil (opcional)"}'>Autores</span>
+            <input name="autores" placeholder="Silva, Ana; Instituto Federal do Pará (IFPA)"></label>
+          <label class="opcao" data-tipos="book chapter paper-conference thesis report article-journal webpage legislation"
+            title="Só vale para entidade com a sigla entre parênteses, como Instituto Federal do Pará (IFPA). A referência mantém o nome completo.">
+            <input name="citarPelaSigla" type="checkbox"> Citar a entidade pela sigla: (IFPA, 2020)
+          </label>
+          <label data-tipos="legal_case">Tribunal <input name="tribunal" placeholder="Superior Tribunal de Justiça"></label>
+          <label data-tipos="legal_case">Turma ou região (opcional) <input name="turma" placeholder="2. Turma"></label>
+          <label data-tipos="regulation">Órgão emissor (opcional) <input name="orgao" placeholder="Ministério da Educação"></label>
+          <label><span data-rotulos='{"legislation":"Epígrafe","regulation":"Epígrafe (tipo, número e data)","legal_case":"Tipo e número","song":"Título do episódio","audio":"Título (do álbum ou da faixa)","post":"Título ou início do texto"}'>Título</span>
+            <input name="titulo" required></label>
+          <label data-tipos="legal_case">Relator(a), como deve aparecer (opcional) <input name="relator" placeholder="Relatora: Min. Ana Souza"></label>
+          <label data-tipos="legal_case">Julgado em (opcional) <input name="julgamento" type="date"></label>
+          <div class="linha" data-tipos="audio">
+            <label>Intérprete <input name="interprete" placeholder="Dona Onete"></label>
+            <label>Compositor (opcional) <input name="compositor"></label>
+          </div>
+          <label data-tipos="legislation regulation legal_case">Ementa <input name="ementa" placeholder="Dispõe sobre..."></label>
+          <label data-tipos="paper-conference">Nome do evento <input name="evento" placeholder="Seminário de Educação do Marajó"></label>
+          <div class="linha" data-tipos="paper-conference">
+            <label>Número do evento <input name="numeroEvento" inputmode="numeric" placeholder="3"></label>
+            <label>Cidade do evento <input name="localEvento" placeholder="Breves"></label>
+          </div>
+          <label data-tipos="article-journal chapter paper-conference legislation regulation legal_case song audio"><span data-rotulos='{"chapter":"Livro (obra completa)","paper-conference":"Título dos anais","legislation":"Publicação","regulation":"Publicação","legal_case":"Publicação","song":"Programa ou plataforma","audio":"Álbum (se for uma faixa)"}'>Periódico</span>
+            <input name="periodico"></label>
+          <label data-tipos="legislation regulation legal_case">Seção (opcional) <input name="secao" placeholder="seção 1"></label>
+          <div class="linha" data-tipos="post">
+            <label>Rede <input name="rede" placeholder="Instagram"></label>
+            <label>Perfil ou página <input name="perfil" placeholder="@ifpa"></label>
+          </div>
+          <div class="linha">
+            <label data-tipos="book chapter paper-conference thesis report article-journal legislation regulation legal_case motion_picture audio post">Local <input name="local" placeholder="Belém"></label>
+            <label data-tipos="book chapter paper-conference thesis report article-journal motion_picture audio webpage">Ano <input name="ano" inputmode="numeric" maxlength="4"></label>
+            <label data-tipos="legislation regulation legal_case song post"><span data-rotulos='{"legal_case":"Data da publicação"}'>Data</span> <input name="data" type="date"></label>
+          </div>
+          <label data-tipos="thesis">Tipo do trabalho e curso <input name="natureza" placeholder="Dissertação (Mestrado em Educação)"></label>
+          <label data-tipos="book chapter paper-conference thesis report motion_picture audio"><span data-rotulos='{"motion_picture":"Produtora ou distribuidora","audio":"Gravadora"}'>Editora ou instituição</span>
+            <input name="editora"></label>
+          <label data-tipos="book chapter article-journal">Tradução (opcional) <input name="tradutor" placeholder="Reis, Paulo"></label>
+          <label data-tipos="thesis">Orientador (opcional) <input name="orientador" placeholder="Pinto, Rui"></label>
+          <div class="linha">
+            <label data-tipos="book thesis report"><span data-rotulos='{"thesis":"Número de folhas"}'>Número de páginas</span> (opcional) <input name="totalDePaginas" inputmode="numeric"></label>
+            <label data-tipos="book chapter">ISBN (opcional) <input name="isbn"></label>
+            <label data-tipos="article-journal">ISSN (opcional) <input name="issn"></label>
+          </div>
+          <div class="linha">
+            <label data-tipos="motion_picture audio">Suporte ou duração <input name="suporte" placeholder="1 vídeo (12 min)"></label>
+            <label data-tipos="audio">Faixa (opcional) <input name="faixa" placeholder="3"></label>
+          </div>
+          <div class="linha">
+            <label data-tipos="book">Edição <input name="edicao" placeholder="2"></label>
+            <label data-tipos="article-journal">Volume <input name="volume"></label>
+            <label data-tipos="article-journal">Número <input name="numero"></label>
+            <label data-tipos="article-journal chapter paper-conference legislation regulation legal_case">Páginas <input name="paginas" placeholder="101-118"></label>
+          </div>
+          <div class="linha">
+            <label>Endereço (URL, se online) <input name="url" type="url"></label>
+            <label>Acesso em <input name="acesso" type="date"></label>
+          </div>
+          <div class="acoes">
+            <button id="salvar" type="submit">Salvar referência</button>
+            <button id="cancelar" type="button" class="secundario" hidden>Cancelar</button>
+          </div>
+        </form>
+      </details>
+
+      <details id="secao-biblioteca" class="secao" open>
+        <summary>
+          <span class="titulo">Biblioteca do documento</span>
+          <span id="contador" class="contador" aria-label="referências cadastradas"></span>
+        </summary>
+        <div id="lista"></div>
+      </details>
+
+      <details id="secao-revisao" class="secao">
+        <summary>
+          <span class="titulo">Revisão do documento</span>
+          <span id="pendencias" class="contador alerta" aria-label="pendências"></span>
+        </summary>
+        <div class="revisao">
+          <p class="explica">Confere se cada citação tem referência e se cada referência foi citada.</p>
+          <button id="revisar" type="button" class="secundario">Revisar</button>
+          <div id="resultado" aria-live="polite"></div>
+        </div>
+      </details>
+    </div>
+
+    <footer class="barra" aria-label="Inserir no documento">
+      <label>Página citada (opcional) <input name="pagina" placeholder="45"></label>
+      <div class="acoes">
+        <button id="citar" type="button">Inserir citação</button>
+        <button id="nota" type="button" class="secundario">Nota de rodapé</button>
+      </div>
+      <label class="opcao" title="A NBR 10520 só admite Ibid., Id. e op. cit. na mesma página da nota a que se referem. O Word não informa a página: revise depois de paginar.">
+        <input id="latinas" type="checkbox"> Notas seguintes com <i>Ibid.</i>, <i>Id.</i> e <i>op. cit.</i>
+      </label>
+      <button id="referencias" type="button" class="secundario largo" title="Refaz as citações do texto e a lista de referências no fim do documento">Atualizar tudo</button>
+      <p id="aviso" role="status" aria-live="polite"></p>
+    </footer>
+  </main>
+
+  <article id="folha" class="folha" aria-label="Documento de demonstração"></article>
+</body>
+</html>
